@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\FolderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TagController;
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('folders', FolderController::class)->except(['show', 'create']);
     Route::resource('tags', TagController::class)->only(['index', 'update', 'destroy']);
+    Route::resource('bookmarks', BookmarkController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
 });
 
 require __DIR__.'/auth.php';
