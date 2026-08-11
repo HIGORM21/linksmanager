@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FolderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TagController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,6 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('folders', FolderController::class)->except(['show', 'create']);
+    Route::resource('tags', TagController::class)->only(['index', 'update', 'destroy']);
 });
 
 require __DIR__.'/auth.php';
