@@ -15,7 +15,17 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @if ($report)
                 <div class="bg-cyan-50 border-l-4 border-cyan-600 p-4 rounded-md text-cyan-900">
-                    Importação concluída: {{ $report->imported }} importados, {{ $report->errors }} com erro.
+                    Importação concluída: {{ $report['imported'] }} importados, {{ $report['errors'] }} com erro.
+                    @if ($report['errors'] > 0 && $report['messages'])
+                        <ul class="mt-2 list-disc list-inside text-sm">
+                            @foreach (array_slice($report['messages'], 0, 20) as $message)
+                                <li>{{ $message }}</li>
+                            @endforeach
+                        </ul>
+                        @if (count($report['messages']) > 20)
+                            <p class="mt-1 text-xs">… e mais {{ count($report['messages']) - 20 }} erros.</p>
+                        @endif
+                    @endif
                 </div>
             @endif
 

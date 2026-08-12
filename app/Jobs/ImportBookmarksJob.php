@@ -21,7 +21,11 @@ class ImportBookmarksJob implements ShouldQueue
     {
         $result = $service->import($this->userId, $this->filePath, $this->extension);
 
-        Cache::put("import-result:{$this->userId}", $result, now()->addHours(1));
+        Cache::put("import-result:{$this->userId}", [
+            'imported' => $result->imported,
+            'errors' => $result->errors,
+            'messages' => $result->messages,
+        ], now()->addHours(1));
 
         File::delete($this->filePath);
     }

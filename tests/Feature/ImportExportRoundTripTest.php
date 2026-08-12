@@ -10,6 +10,7 @@ use App\Services\ExportService;
 use App\Services\ImportService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class ImportExportRoundTripTest extends TestCase
@@ -56,5 +57,22 @@ class ImportExportRoundTripTest extends TestCase
             ->get(route('dashboard'))
             ->assertOk()
             ->assertSee('Importação concluída');
+    }
+
+    public function test_dashboard_shows_import_error_messages(): void
+    {
+        $user = User::factory()->create();
+        Cache::put("import-result:{$user->id}", [
+            'imported' => 0,
+            'errors' => 2,
+            'messages' => ['Linha 2: URL inválida.', 'Linha 5: URL inválida.'],
+        ], now()->addHour());
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('2 com erro')
+            ->assertSee('Linha 2: URL inválida.')
+            ->assertSee('Linha 5: URL inválida.');
     }
 }
