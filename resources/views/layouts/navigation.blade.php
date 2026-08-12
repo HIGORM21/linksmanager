@@ -21,6 +21,9 @@
                     <x-nav-link :href="route('tags.index')" :active="request()->routeIs('tags.*')">
                         {{ __('Tags') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('bookmarks.create')" :active="request()->routeIs('bookmarks.create')">
+                        {{ __('Novo bookmark') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -81,6 +84,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('tags.index')" :active="request()->routeIs('tags.*')">
                 {{ __('Tags') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('bookmarks.create')" :active="request()->routeIs('bookmarks.create')">
+                {{ __('Novo bookmark') }}
             </x-responsive-nav-link>
         </div>
 
