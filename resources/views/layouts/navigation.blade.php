@@ -24,6 +24,12 @@
                     <x-nav-link :href="route('bookmarks.create')" :active="request()->routeIs('bookmarks.create')">
                         {{ __('Novo bookmark') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('import.show')" :active="request()->routeIs('import.*')">
+                        {{ __('Importar') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('export.show')" :active="request()->routeIs('export.*')">
+                        {{ __('Exportar') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -87,6 +93,12 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('bookmarks.create')" :active="request()->routeIs('bookmarks.create')">
                 {{ __('Novo bookmark') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('import.show')" :active="request()->routeIs('import.*')">
+                {{ __('Importar') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('export.show')" :active="request()->routeIs('export.*')">
+                {{ __('Exportar') }}
             </x-responsive-nav-link>
         </div>
 
