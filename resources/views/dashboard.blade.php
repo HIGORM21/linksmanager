@@ -15,7 +15,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @if ($report)
                 <div class="bg-cyan-50 border-l-4 border-cyan-600 p-4 rounded-md text-cyan-900">
-                    Importação concluída: {{ $report['imported'] }} importados, {{ $report['errors'] }} com erro.
+                    Importação concluída: {{ $report->imported }} importados, {{ $report->errors }} com erro.
                 </div>
             @endif
 
@@ -23,7 +23,7 @@
                   class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow grid gap-4 md:grid-cols-5">
                 <div class="md:col-span-2">
                     <label for="q" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Buscar</label>
-                    <input id="q" type="text" name="q" x-model="q" x-on:input.debounce.500ms="q && this.$el.form.submit()"
+                    <input id="q" type="text" name="q" x-model="q" x-on:input.debounce.500ms="q && this.$el.closest('form').submit()"
                            value="{{ request('q') }}" placeholder="Título, URL ou descrição"
                            class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
                 </div>
