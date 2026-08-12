@@ -22,6 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('folders', FolderController::class)->except(['show', 'create']);
     Route::resource('tags', TagController::class)->only(['index', 'update', 'destroy']);
     Route::resource('bookmarks', BookmarkController::class)->only(['create', 'store', 'edit', 'update', 'destroy']);
+    Route::post('bookmarks/{bookmark}/toggle-favorite', [BookmarkController::class, 'toggleFavorite'])->name('bookmarks.toggle-favorite');
+    Route::post('bookmarks/{bookmark}/toggle-read-later', [BookmarkController::class, 'toggleReadLater'])->name('bookmarks.toggle-read-later');
 });
 
 require __DIR__.'/auth.php';

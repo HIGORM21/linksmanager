@@ -57,6 +57,22 @@ class BookmarkController extends Controller
         return redirect()->route('dashboard');
     }
 
+    public function toggleFavorite(Bookmark $bookmark): RedirectResponse
+    {
+        $bookmark = auth()->user()->bookmarks()->findOrFail($bookmark->id);
+        $bookmark->update(['is_favorite' => ! $bookmark->is_favorite]);
+
+        return redirect()->back();
+    }
+
+    public function toggleReadLater(Bookmark $bookmark): RedirectResponse
+    {
+        $bookmark = auth()->user()->bookmarks()->findOrFail($bookmark->id);
+        $bookmark->update(['is_read_later' => ! $bookmark->is_read_later]);
+
+        return redirect()->back();
+    }
+
     private function syncTags(Bookmark $bookmark, array|string $rawTags): void
     {
         $names = is_array($rawTags) ? $rawTags : explode(',', (string) $rawTags);
