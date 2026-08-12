@@ -1,0 +1,4 @@
+url,title,description,tags,folder,is_favorite,is_read_later
+"https://example.com","Example Site","Um site de exemplo","tag1,tag2","Raiz/Pasta Exemplo",1,0
+"https://docs.example.com/getting-started","Docs — Getting Started","Guia rápido de início","docs,help","Documentação",0,0
+"https://blog.example.com/post-1","Post exemplo","Post sobre um tema qualquer","tech,personal","Blog/Posts",0,1

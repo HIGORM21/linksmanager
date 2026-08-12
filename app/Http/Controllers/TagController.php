@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateTagRequest;
+use App\Http\Requests\StoreTagRequest;
 use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
@@ -24,6 +25,18 @@ class TagController extends Controller
     {
         $tag = auth()->user()->tags()->findOrFail($tag->id);
         $tag->update([
+            'name' => $request->name,
+            'slug' => Str::slug($request->name),
+        ]);
+
+        return redirect()->route('tags.index');
+    }
+
+    public function store(StoreTagRequest $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        $user->tags()->create([
             'name' => $request->name,
             'slug' => Str::slug($request->name),
         ]);

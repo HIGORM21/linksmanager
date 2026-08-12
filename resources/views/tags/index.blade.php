@@ -5,7 +5,13 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+            <div class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
+                <form method="POST" action="{{ route('tags.store') }}" class="mb-4 flex gap-2">
+                    @csrf
+                    <input type="text" name="name" placeholder="Nova tag" required
+                           class="flex-1 rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
+                    <button class="rounded-md bg-cyan-600 px-3 py-1 text-white text-sm hover:bg-cyan-500">Adicionar</button>
+                </form>
                 <ul class="divide-y divide-gray-200 dark:divide-gray-700">
                     @forelse ($tags as $tag)
                         <li class="py-3 flex justify-between items-center" x-data="{ editing: false }">

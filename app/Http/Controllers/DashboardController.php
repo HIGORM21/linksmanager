@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -50,7 +49,6 @@ class DashboardController extends Controller
             'bookmarks' => $query->paginate(20)->withQueryString(),
             'folders' => $user->folders()->orderBy('name')->get(),
             'tags' => $user->tags()->orderBy('name')->get(),
-            'report' => Cache::pull("import-result:{$user->id}"),
         ]);
     }
 }

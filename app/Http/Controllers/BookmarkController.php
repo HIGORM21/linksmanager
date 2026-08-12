@@ -73,9 +73,9 @@ class BookmarkController extends Controller
         return redirect()->back();
     }
 
-    private function syncTags(Bookmark $bookmark, array|string $rawTags): void
+    private function syncTags(Bookmark $bookmark, array|string|null $rawTags): void
     {
-        $names = is_array($rawTags) ? $rawTags : explode(',', (string) $rawTags);
+        $names = is_array($rawTags) ? $rawTags : explode(',', (string) ($rawTags ?? ''));
         $user = $bookmark->user;
         $tagIds = [];
 

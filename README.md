@@ -1,75 +1,94 @@
 # Gerenciador de Bookmarks
 
-Plataforma privada multi-usuário para gerenciar bookmarks: pastas aninhadas,
-tags, favoritos, "ler depois" e importação/exportação (Netscape HTML e CSV).
+Plataforma privada multi-usuário para gerenciar bookmarks: pastas aninhadas, tags,
+favoritos, "ler depois" e importação/exportação (Netscape HTML e CSV).
 
-> Nome do produto e modelos são placeholders — substitua quando decidir o nome final.
+## Autores
 
-## Stack
+- Higor Moura
+- Isael Crismpim
 
-- Laravel 13 (PHP 8.3)
-- Blade + Tailwind 4 + Alpine.js
-- Laravel Breeze (auth)
-- SQLite
-- PHPUnit
+## Obter o código
 
-## Funcionalidades
+Clone o repositório para sua máquina:
 
-- Registro/login de usuários (Breeze). Cada usuário só vê/edita os próprios dados.
-- Pastas aninhadas (excluir pasta promove subpastas e bookmarks à pasta pai).
-- Tags criadas automaticamente a partir dos bookmarks (renomear/excluir).
-- Bookmarks com título, descrição, pasta, tags, favorito e "ler depois".
-- Dashboard com busca, filtros (pasta, tag, favoritos, ler depois), ordenação e paginação.
-- Importação de bookmarks (Netscape HTML e CSV) processada em fila, com relatório de importadas/erros.
-- Exportação em Netscape HTML e CSV.
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd links
+```
+
+Substitua `<URL_DO_REPOSITORIO>` pela URL do repositório remoto (HTTPS ou SSH).
 
 ## Requisitos
 
 - PHP 8.3
 - Composer
-- Node.js + npm
-- Extensão SQLite
+- Node.js (>=16) + npm
+- Extensão SQLite (ou outro banco conforme `DB_` no `.env`)
 
-## Instalação
+## Instalação e configuração
+
+1. Instale dependências PHP e JS:
 
 ```bash
 composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
 npm install
-npm run build        # produção
-# ou npm run dev     # desenvolvimento (Vite HMR)
 ```
 
-## Worker de fila
+2. Configure o ambiente:
 
-A importação é enfileirada (`QUEUE_CONNECTION=database`). Em desenvolvimento ou
-produção, rode um worker para processá-la:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Edite o `.env` conforme necessário (conexão do banco, `QUEUE_CONNECTION`, etc.).
+
+3. Rode migrações e seeders (opcional para dados de exemplo):
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+4. Build de assets (desenvolvimento ou produção):
+
+```bash
+npm run dev    # desenvolvimento (Vite)
+# ou
+npm run build  # produção
+```
+
+## Rodando localmente
+
+Inicie o servidor Laravel e o build de assets (em terminais separados):
+
+```bash
+php artisan serve --host=127.0.0.1 --port=8000
+npm run dev
+```
+
+Acesse em http://127.0.0.1:8000
+
+## Fila de jobs
+
+Se a aplicação usar filas (`QUEUE_CONNECTION=database`), rode o worker:
 
 ```bash
 php artisan queue:work
 ```
 
-## Dados de demonstração
+## Testes
 
 ```bash
-php artisan db:seed
+php artisan test
 ```
 
-Cria o usuário demo `higor@example.com` / senha `coxinha` com pastas, tags e
-bookmarks de exemplo. O seeder é idempotente (pode rodar de novo sem duplicar).
+## Notas rápidas
 
-## Testes e lint
+- O seeder cria um usuário de demo (email `higor@example.com`, senha `coxinha`).
+- Ajuste limites de upload e throttling no código/rotas conforme necessário.
 
-```bash
-php artisan test     # suíte PHPUnit (usa banco em memória e fila síncrona)
-vendor/bin/pint      # formatação de código (PSR-12)
-```
+---
 
-## Importação / Exportação
-
-- **Netscape HTML**: exportado por Chrome/Firefox (botão "Exportar" do gerenciador de favoritos).
-- **CSV**: colunas `url,title,description,tags,folder,is_favorite,is_read_later`.
-  Pasta hierárquica com `Pai/Filho`; linhas inválidas são descartadas e contabilizadas no relatório.
-- Upload limitado a 5MB com rate limiting (`throttle:5,1`).
+Se precisar, posso adicionar instruções de deploy (Docker, Forge, etc.).

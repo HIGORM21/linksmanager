@@ -5,7 +5,7 @@
 
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+            <div class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
                 <h3 class="font-semibold text-gray-800 dark:text-gray-200">Netscape HTML</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                     Formato compatível com Chrome, Firefox e outros navegadores (contém pastas e tags).
@@ -16,7 +16,7 @@
                 </form>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+            <div class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
                 <h3 class="font-semibold text-gray-800 dark:text-gray-200">CSV</h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
                     Planilha com colunas url, title, description, tags, folder, is_favorite, is_read_later.

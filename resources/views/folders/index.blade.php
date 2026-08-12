@@ -5,7 +5,7 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <form method="POST" action="{{ route('folders.store') }}" class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+            <form method="POST" action="{{ route('folders.store') }}" class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
                 @csrf
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nova pasta</label>
                 <div class="mt-2 flex flex-wrap gap-2">
@@ -23,7 +23,7 @@
                 @error('parent_id')<p class="text-sm text-red-600 mt-1">{{ $message }}</p>@enderror
             </form>
 
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+            <div class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
                 <ul class="divide-y divide-gray-200 dark:divide-gray-700">
                     @forelse ($folders as $folder)
                         <li class="py-3 flex justify-between items-center">

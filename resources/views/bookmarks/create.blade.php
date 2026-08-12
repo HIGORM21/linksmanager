@@ -6,7 +6,7 @@
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
             <form method="POST" action="{{ route('bookmarks.store') }}"
-                  class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+                  class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
                 @csrf
                 @include('bookmarks._form')
                 <div class="mt-6 flex gap-3">

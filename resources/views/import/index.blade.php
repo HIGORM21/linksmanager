@@ -11,7 +11,7 @@
                 </div>
             @endif
 
-            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+            <div class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow">
                 <form method="POST" action="{{ route('import.store') }}" enctype="multipart/form-data" class="space-y-4">
                     @csrf
 

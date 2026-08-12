@@ -13,24 +13,8 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            @if ($report)
-                <div class="bg-cyan-50 border-l-4 border-cyan-600 p-4 rounded-md text-cyan-900">
-                    Importação concluída: {{ $report['imported'] }} importados, {{ $report['errors'] }} com erro.
-                    @if ($report['errors'] > 0 && $report['messages'])
-                        <ul class="mt-2 list-disc list-inside text-sm">
-                            @foreach (array_slice($report['messages'], 0, 20) as $message)
-                                <li>{{ $message }}</li>
-                            @endforeach
-                        </ul>
-                        @if (count($report['messages']) > 20)
-                            <p class="mt-1 text-xs">… e mais {{ count($report['messages']) - 20 }} erros.</p>
-                        @endif
-                    @endif
-                </div>
-            @endif
-
             <form method="GET" action="{{ route('dashboard') }}" x-data="{ q: '{{ request('q') }}' }"
-                  class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow grid gap-4 md:grid-cols-5">
+                  class="bg-black dark:bg-gray-800 p-6 rounded-lg shadow grid gap-4 md:grid-cols-5">
                 <div class="md:col-span-2">
                     <label for="q" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Buscar</label>
                     <input id="q" type="text" name="q" x-model="q" x-on:input.debounce.500ms="q && this.$el.closest('form').submit()"
@@ -83,7 +67,7 @@
                 </div>
             </form>
 
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow divide-y divide-gray-200 dark:divide-gray-700">
+            <div class="bg-black dark:bg-gray-800 rounded-lg shadow divide-y divide-gray-200 dark:divide-gray-700">
                 @forelse ($bookmarks as $bookmark)
                     <div class="p-6 flex items-start justify-between gap-4">
                         <div class="min-w-0">

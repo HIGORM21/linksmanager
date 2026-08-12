@@ -1,3 +1,4 @@
+@php($bookmark = $bookmark ?? null)
 @php($initialTags = $bookmark ? $bookmark->tags->pluck('name')->all() : old('tags', ''))
 @php($initialTags = is_array($initialTags) ? $initialTags : array_filter(explode(',', (string) $initialTags)))
 
