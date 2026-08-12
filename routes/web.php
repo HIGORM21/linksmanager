@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\FolderController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\ProfileController;
@@ -27,6 +28,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('import', [ImportController::class, 'show'])->name('import.show');
     Route::post('import', [ImportController::class, 'store'])->middleware('throttle:5,1')->name('import.store');
+
+    Route::get('export', [ExportController::class, 'show'])->name('export.show');
+    Route::post('export/html', [ExportController::class, 'html'])->name('export.html');
+    Route::post('export/csv', [ExportController::class, 'csv'])->name('export.csv');
 });
 
 require __DIR__.'/auth.php';
